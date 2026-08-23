@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A private, browser-based AI image authenticity checker.">
+  <title>Verity Lens | Image authenticity checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Verity Lens home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>VERITY<span class="brand-light">LENS</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> Private by design</div>
+    </header>
+
+    <main id="top">
+      <section class="intro">
+        <p class="eyebrow">IMAGE FORENSICS / 01</p>
+        <h1>Does this image<br><em>feel human?</em></h1>
+        <p class="intro-copy">Drop in an image and look for the visual fingerprints commonly left by generative models.</p>
+      </section>
+
+      <section class="workspace" aria-label="Image authenticity checker">
+        <div class="checker-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">UPLOAD A SAMPLE</p>
+              <h2>Scan your image</h2>
+            </div>
+            <span class="step-count">01 <i>/</i> 02</span>
+          </div>
+
+          <label class="drop-zone" id="dropZone" for="fileInput" tabindex="0">
+            <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <span class="upload-icon" aria-hidden="true">+</span>
+            <strong>Drop an image here</strong>
+            <span>or click to browse your files</span>
+            <small>PNG, JPG, WEBP up to 20 MB</small>
+          </label>
+
+          <div class="preview-wrap" id="previewWrap" hidden>
+            <div class="preview-meta"><span id="fileName">image.jpg</span><button id="removeButton" type="button" aria-label="Remove image">Remove</button></div>
+            <div class="image-frame"><img id="previewImage" alt="Selected image preview"></div>
+          </div>
+
+          <div class="action-row">
+            <span class="privacy-note"><span aria-hidden="true">⌁</span> Image stays in your browser</span>
+            <button class="primary-button" id="analyzeButton" type="button" disabled>Analyze image <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="error-message" id="errorMessage" role="alert"></p>
+        </div>
+
+        <aside class="result-panel" id="resultPanel" aria-live="polite">
+          <div class="panel-heading result-heading">
+            <div><p class="section-label">READOUT</p><h2>Waiting for input</h2></div>
+            <span class="result-icon" aria-hidden="true">◌</span>
+          </div>
+          <div class="empty-result" id="emptyResult">
+            <div class="scan-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <p>Your result will appear here after the scan.</p>
+          </div>
+          <div class="result-content" id="resultContent" hidden>
+            <div class="score-line"><span class="score-value" id="scoreValue">--</span><span class="score-unit">%<br><small>AI LIKELIHOOD</small></span></div>
+            <div class="meter"><span id="meterFill"></span></div>
+            <p class="result-verdict" id="resultVerdict">Likely camera original</p>
+            <p class="result-disclaimer">This is an indicative browser-side scan, not a proof of origin.</p>
+            <div class="signals" id="signals"></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="how-section">
+        <div><p class="eyebrow">A QUICK READ, NOT A FINAL WORD</p><h2>What the scan looks for</h2></div>
+        <div class="principles">
+          <article><span>01</span><h3>Texture continuity</h3><p>Repeating micro-patterns and unusually smooth surfaces.</p></article>
+          <article><span>02</span><h3>Edge behavior</h3><p>Soft, warped or inconsistent boundaries around fine detail.</p></article>
+          <article><span>03</span><h3>Metadata traces</h3><p>File information that can add context to the visual read.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer><span>VERITY LENS</span><span>LOCAL MODE / NO UPLOADS</span></footer>
+  </div>
+  <script src="index.js"></script>
+</body>
+</html>
